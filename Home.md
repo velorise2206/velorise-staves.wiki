@@ -15,15 +15,15 @@
 
 ## Overview
 
-**Velorise's Staves & Elements** transforms combat in Minecraft from basic sword spamming and bow shooting into an intricate, responsive elemental magic system inspired by modern Action-RPGs.
+**Velorise's Staves & Elements** transforms combat in Minecraft from basic sword spamming into an intricate, responsive elemental magic system inspired by modern Action-RPGs.
 
 Instead of generic magic projectiles that simply apply flat damage or vanilla potion effects, Velorise's Staves implements a dedicated **Elemental Gauge Theory (EGT)** engine:
 
 * **7 Arcane Elements + Omni Essence:** <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/pyro.png" width="16" height="16" /> Pyro, <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/hydro.png" width="16" height="16" /> Hydro, <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/cryo.png" width="16" height="16" /> Cryo, <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/electro.png" width="16" height="16" /> Electro, <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/dendro.png" width="16" height="16" /> Dendro, <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/anemo.png" width="16" height="16" /> Anemo, <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/geo.png" width="16" height="16" /> Geo, and <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/omni.png" width="16" height="16" /> Omni.
 * **15+ Chain Reactions:** Multiplicative damage (Vaporize, Melt), persistent stuns (Frozen, Shatter), cascading area-of-effect shocks (Electro-Charged), and organic seed explosions (Bloom, Hyperbloom, Burgeon).
-* **13 Distinct Arcane Staves:** From the long-range beam of the Guardian Lens to the prismatic companion orb of the Omni Staff.
-* **Anvil Weapon Imbuing:** Infuse standard swords (Iron, Diamond, Netherite) with elemental essences on an anvil to trigger aura applications upon melee impact.
-* **Physical World Interactions:** Electrify entire bodies of water, freeze water surfaces into temporary ice bridges, summon climbable Geo pillars, and resonate with Sculk sensors.
+* **13 Distinct Arcane Staves:** Each with dedicated projectile types, burst mechanics, charging phases, or continuous channeled streams.
+* **Anvil Weapon Imbuing:** Infuse standard swords (Wood through Netherite) with elemental essences on an anvil for 3 XP levels to trigger aura applications upon full-strength melee strikes.
+* **Physical World Interactions:** Electrify entire bodies of water, freeze water surfaces into temporary ice bridges, summon Geo pillars, and resonate with Sculk sensors.
 
 ---
 
@@ -35,18 +35,23 @@ Instead of generic magic projectiles that simply apply flat damage or vanilla po
 </div>
 
 ### Step 1: Collecting Elemental Essences
-Defeat mobs that naturally channel elemental properties or possess innate mutations:
-* <img src="https://minecraft.wiki/images/Blaze_JE2_BE1.png" width="18" height="18" /> **Blazes & Magma Cubes** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/pyro_element.png" width="16" height="16" /> **Pyro Essence**.
-* <img src="https://minecraft.wiki/images/Drowned_JE2_BE1.png" width="18" height="18" /> **Drowned & Guardians** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/hydro_element.png" width="16" height="16" /> **Hydro Essence**.
-* <img src="https://minecraft.wiki/images/Stray_JE1_BE1.png" width="18" height="18" /> **Strays & Polar Bears** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/cryo_element.png" width="16" height="16" /> **Cryo Essence**.
-* <img src="https://minecraft.wiki/images/Creeper_JE2_BE1.png" width="18" height="18" /> **Charged Creepers & Lightning-struck mobs** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/electro_element.png" width="16" height="16" /> **Electro Essence**.
+Defeat mobs that naturally channel elemental properties (5% drop chance on player kill) or hostile mobs with innate mutations (7% spawn chance, 15% drop chance):
+* <img src="https://minecraft.wiki/images/Blaze_JE2_BE1.png" width="18" height="18" /> **Blazes, Magma Cubes, Ghasts & Wither Skeletons** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/pyro_element.png" width="16" height="16" /> **Pyro Element**.
+* <img src="https://minecraft.wiki/images/Drowned_JE2_BE1.png" width="18" height="18" /> **Drowned & Guardians** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/hydro_element.png" width="16" height="16" /> **Hydro Element**.
+* <img src="https://minecraft.wiki/images/Stray_JE1_BE1.png" width="18" height="18" /> **Strays & Polar Bears** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/cryo_element.png" width="16" height="16" /> **Cryo Element**.
+* <img src="https://minecraft.wiki/images/Creeper_JE2_BE1.png" width="18" height="18" /> **Powered Creepers, Endermen & Shulkers** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/electro_element.png" width="16" height="16" /> **Electro Element**.
+* <img src="https://minecraft.wiki/images/Breeze_JE2_BE1.png" width="18" height="18" /> **Breezes & Phantoms** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/anemo_element.png" width="16" height="16" /> **Anemo Element**.
+* <img src="https://minecraft.wiki/images/Witch_JE2_BE1.png" width="18" height="18" /> **Witches, Spiders & Bogged** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/dendro_element.png" width="16" height="16" /> **Dendro Element**.
+* <img src="https://minecraft.wiki/images/Iron_Golem_JE2_BE2.png" width="18" height="18" /> **Iron Golems & Armadillos** drop <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/geo_element.png" width="16" height="16" /> **Geo Element**.
 
 ### Step 2: Crafting Your First Staff
-Combine an Elemental Essence with standard crafting ingredients (such as Blaze Rods, Iron Ingots, or Ender Pearls) at a Crafting Table.
-* Recommended starter staves: **Frostbolt Wand** (Cryo) for crowd control and slowing fast mobs, or **Inferno Rod** (Pyro) for high single-target burst damage.
+Combine crafting ingredients in a Crafting Table:
+* **Frostbolt Wand (Cryo):** 1 Blue Ice + 2 Blaze Rods placed diagonally.
+* **Inferno Rod (Pyro):** 1 Fire Charge + 2 Blaze Rods placed diagonally.
+* **Arc Caster (Electro):** 1 Electro Element + 2 Amethyst Shards placed diagonally.
 
-### Step 3: Assembling the Elemental Codex
-Place **1 Standard Book** in the center of a Crafting Table surrounded by **4 Elemental Essences** of any type to assemble the <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/elemental_codex.png" width="16" height="16" /> **Elemental Codex**. Right-clicking with this book opens an interactive encyclopedia in-game detailing all recipes, reaction multipliers, and staff properties.
+### Step 3: Crafting the Elemental Codex
+Place **1 Book + 1 Amethyst Shard** anywhere in a Crafting Table (shapeless recipe) to craft the <img src="https://raw.githubusercontent.com/hungbbdzz/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/elemental_codex.png" width="16" height="16" /> **Elemental Codex**. Right-clicking with this book opens an in-game GUI displaying all recipes, reaction formulas, and staff stats.
 
 ---
 
@@ -54,16 +59,16 @@ Place **1 Standard Book** in the center of a Crafting Table surrounded by **4 El
 
 | Action | Default Input | Description |
 | :--- | :--- | :--- |
-| **Cast Primary Spell** | `Right-Click` | Discharges the elemental projectile or channeled beam of the equipped staff. |
-| **Charge Spell** | `Hold Right-Click` | Gathers arcane power to extend projectile velocity, range, or explosion radius. |
-| **Open Omni Wheel** | `R` or `Shift + Right-Click` | Opens the radial elemental selector for the Omni Staff to switch elements instantly. |
-| **Recall to Bed** | `Hold Right-Click` (Magic Mirror) | Channels spatial recall energy to teleport safely back to your respawn point. |
+| **Cast Primary Spell** | `Right-Click` | Discharges the elemental projectile, burst volley, or channeled beam. |
+| **Charge Spell** | `Hold Right-Click` | Required for charged staves (Resonant Echo: 1.5s; Ghastfire Staff: 2.0s). |
+| **Open Omni Wheel** | `R` or `Shift + Right-Click` | Opens the radial elemental selector for the Omni Staff to switch active elements. |
+| **Recall to Bed / Spawn** | `Hold Right-Click` (Magic Mirror) | Channels for 2.5s (or 1.0s for Netherite) to recall back to your bed or spawn point. |
 
 ---
 
 ## Wiki Directory
 
-* **[Elements & Reactions](Elements-and-Reactions)**: Comprehensive breakdown of all 15+ reactions, damage scaling equations, and aura duration mechanics.
+* **[Elements & Reactions](Elements-and-Reactions)**: Complete breakdown of all 15+ reactions, damage scaling equations, and aura duration mechanics.
 * **[Staves & Weapons](Staves-List)**: In-depth analysis of the 13 base staves and their Netherite-tier upgrades.
 * **[Anvil Weapon Imbuing](Anvil-Imbuing)**: Guide to infusing swords with elemental properties at an anvil.
 * **[Environmental Interactions](Environmental-Interactions)**: Details on electrified water, temporary frost walking, Geo pillars, and Sculk resonance.
