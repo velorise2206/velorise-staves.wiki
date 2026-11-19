@@ -1,133 +1,93 @@
-# Relics & Utility Artifacts
+# Relics, Gliders, Elemental Rods & Advancements
 
-In addition to offensive combat staves, **Velorise's Staves & Elements** provides utility artifacts designed to streamline exploration, navigation, and defensive survival.
-
----
-
-## Magic Mirror
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/magic_mirror.png" width="48" height="48" alt="Magic Mirror" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/netherite_magic_mirror.png" width="48" height="48" alt="Netherite Magic Mirror" />
-  <br/>
-  <b>Magic Mirror (Basic) &nbsp;|&nbsp; Netherite Magic Mirror (Ascended)</b>
-</div>
-
-* **Primary Function:** Provides an instantaneous recall mechanic back to your bed or world spawn point.
-  * Hold **Right-Click** for 2.5 seconds (or 1.0s for Netherite) to channel recall energy.
-  * Transports the player directly to their established spawn point, accompanied by custom audio cues and portal particle spirals.
-* **Durability & Repair:**
-  * **Basic Tier:** 40 uses. Repaired at an anvil using Diamonds. Recalls within the current dimension.
-  * **Netherite Tier:** 150 uses. Repaired using Netherite Ingots. Enables cross-dimensional teleportation (teleporting from the Nether or The End directly back to your Overworld spawn bed).
-* **Crafting Recipe:**
-  * Shaped: 1 Ender Pearl (center), 4 Diamonds (cross), 2 Glass (corners).
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/crafting/craft_magic_mirror.png" width="400" alt="Magic Mirror Crafting Recipe" />
-  <br/><br/>
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/magic_mirror.gif" width="450" alt="Magic Mirror Recall Demo" />
-  <br/><sub><i>Channeling the Magic Mirror to recall instantly back to your spawn bed.</i></sub>
-</div>
+Beyond the 22 combat staves, **Velorise's Staves** provides movement relics, aerial gliders, crafting essences/rods, an interactive 9-tab guidebook, and **28 custom advancements**.
 
 ---
 
-## Void Translocator
+## 🧭 Utility Relics & Aerial Equipment
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/void_translocator.png" width="48" height="48" alt="Void Translocator" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/netherite_void_translocator.png" width="48" height="48" alt="Netherite Void Translocator" />
-  <br/>
-  <b>Void Translocator (Basic) &nbsp;|&nbsp; Netherite Void Translocator (Ascended)</b>
-</div>
+### 1. Void Translocator (`void_translocator` / `netherite_void_translocator`)
+- **Function:** Instant spatial blink forward (`24.0m` Basic / `36.0m` Netherite) along your look vector, safely phasing through solid walls and obstacles while resetting fall distance, applying a brief Electro self-discharge, and granting fall immunity (`5.0s` default CD, `128` Basic / `256` Netherite durability).
+- **Omni Staff Integration:** Can be used in the **Electro slot** when crafting an **Omni Staff** or absorbed into an existing Omni Staff via an **Anvil**!
+- **Crafting:** Shaped Crafting Table recipe (`Ender Pearl` + `Electro/Omni Element` + `Blaze Rod`); upgradeable to Netherite in a Smithing Table.
 
-* **Primary Function:** An instantaneous directional blink teleportation tool.
-  * Right-click while looking forward to blink instantly to the targeted block surface in your line of sight.
-  * **Basic Tier:** 24.0 block reach, 80 durability.
-  * **Netherite Tier:** 36.0 block reach, 250 durability.
-  * **Cooldown:** 5.0 seconds.
-* **Mechanics:**
-  * Resets fall distance to 0, ensuring **zero fall damage** upon landing.
-  * Self-inflicts a lingering Electro charge on the caster (1.0U Basic / 1.5U Netherite) upon blink discharge.
-* **Crafting Recipe:**
-  * Shaped: 1 Ender Pearl + 2 Sticks placed diagonally.
+### 2. Magic Mirror (`magic_mirror` / `netherite_magic_mirror`)
+- **Function:** Hold Right-Click for `2.5s` (`magic_mirror_channel_seconds`) to channel a spatial recall back to your **Respawn Anchor / Bed** or **World Spawn** (`15.0s` default CD, `64` Basic / `128` Netherite durability). Taking damage interrupts the channel.
+- **Cross-Dimensional Recall:** **Netherite Magic Mirror** can teleport you home across dimensions (e.g., from the Nether or The End back to your Overworld bed!); Basic Magic Mirror is same-dimension by default (`basic_mirror_cross_dimension = false`).
+- **Crafting:** Shaped Crafting Table recipe (`2 Diamonds` + `2 Glass` + `1 Ender Pearl`); upgradeable to Netherite in a Smithing Table.
 
-> [!WARNING]
-> ### ⚡ Critical Hazard: Self-Applied Electro Aura
-> Blinking with the Void Translocator instantly discharges volatile dimensional static onto the caster, applying a **1.0U Electro Aura (Basic)** or **1.5U Electro Aura (Netherite)**!
-> 
-> **Exercise extreme caution during combat and environmental exploration:**
-> * 🌊 **In Water or Rain:** Blinking while wet or standing in rain immediately triggers self-inflicted [**Electro-Charged**](Elements-and-Reactions#electro-charged), dealing continuous electrical damage ticks to yourself and causing heavy screen shake!
-> * 🔥 **Burning or Fighting Pyro Mobs (Blazes, Ghasts):** Blinking while ignited or struck by Pyro projectiles instantly detonates an [**Overloaded**](Elements-and-Reactions#overloaded) blast directly centered on your player, dealing explosive recoil damage and knocking you backward!
-> * ❄️ **Fighting Cryo Enemies (Strays):** Carrying the self-inflicted Electro charge while struck by Cryo triggers [**Superconduct**](Elements-and-Reactions#superconduct), shredding your own physical defense by **-40%**!
-> * 🌿 **Afflicted by Dendro:** Blinking while carrying a Dendro aura places you into the [**Quicken**](Elements-and-Reactions#quicken) state, amplifying incoming Dendro and Electro damage significantly!
+### 3. Wings of First Flight — Wind Glider (`wind_glider`)
+- **Function:** Carry the **Wind Glider** anywhere in your inventory (or equip it) and press **`[Space]` while falling in midair** (`enable_wind_glider = true`) to unfold 3D procedural **Wings of First Flight**!
+  - Smoothly glides through the air with zero durability loss and complete fall-damage protection.
+  - **Updraft Synergy:** Gliding into **Venti's *Skyward Sonnet* wind current** or over rising heat sources propels you high into the sky!
+  - **Mid-Air Plunging Attack (`Left-Click` while gliding or falling):** Folds the glider and slams straight down (`enable_plunge_attack = true`), dealing AoE impact damage on landing and canceling all fall damage!
+- **Crafting:** Shaped Crafting Table recipe (`2 Phantom Membranes` + `1 Diamond` + `4 Feathers` + `1 Anemo/Omni Element`).
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/crafting/craft_void_translocator.png" width="400" alt="Void Translocator Crafting Recipe" />
-  <br/><br/>
-  <table>
-    <tr>
-      <td align="center"><b>Safe Blink & Zero Fall Damage</b><br/><img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/void_translocator.gif" width="360" /></td>
-      <td align="center"><b>Self-Applied Electro Aura (HUD / Inventory)</b><br/><img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/teleport_self_electro.gif" width="360" /></td>
-    </tr>
-  </table>
-  <br/><sub><i>Blinking across terrain instantaneously resets fall distance, but charges the player with 1.0U Electro.</i></sub>
-</div>
+### 4. Elemental Codex (`elemental_codex`)
+- **Function:** Automatically gifted to every player upon first joining a world (and craftable anytime via `Book + Amethyst Shard`).
+- **Interactive 9-Tab Guidebook:** Covers *Overview, Elements, Reactions, Staves, Artifacts, Sword Imbuing, World & Mobs, Resonances,* and *Live Config*. Features clickable cross-reference links, visual recipe grids, and **real-time server config synchronization** across **9 languages** (`en_us`, `vi_vn`, `zh_cn`, `ja_jp`, `ko_kr`, `ru_ru`, `fr_fr`, `es_es`, `pt_br`).
 
 ---
 
-## Elemental Codex
+## 💎 Elemental Essences & Elemental Rods
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/elemental_codex.png" width="48" height="48" alt="Elemental Codex" />
-</div>
+### 1. The 8 Elemental Essences
+- **7 Standard Essences:** `pyro_element`, `hydro_element`, `anemo_element`, `electro_element`, `dendro_element`, `cryo_element`, `geo_element`.
+  - **Fixed Drop Rates (Unaffected by Looting):** Dropped when a player kills a hostile mob with an innate element:
+    - **5%** from Natural Innate Mobs (e.g., Blaze, Stray, Guardian, Enderman).
+    - **15%** from Mutated Elemental Mobs.
+    - **25%** from **Omni-Innate (`Omni ∞`) Mobs**.
+- **Omni Element (`omni_element`):**
+  - Crafted by combining all **7 Standard Elemental Essences** in a Crafting Table, or dropped by **Omni-Innate Mobs**.
+  - Can substitute for **any** of the 7 elements in staff crafting recipes, repair any staff in an Anvil, imbue any sword, convert a non-Archon staff into an **Omni Staff**, or **tame an Omni-Innate animal**!
 
-* **Crafting Recipe:** **1 Book + 1 Amethyst Shard** placed anywhere in a Crafting Table (shapeless recipe).
-* **In-Game Feature:** Right-clicking opens an illuminated in-game reference codex displaying the full elemental wheel, active reaction multipliers, and craftable recipes without requiring players to consult external web browsers.
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/crafting/craft_elemental_codex.png" width="400" alt="Elemental Codex Crafting Recipe" />
-  <br/><br/>
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/codex_ui.gif" width="450" alt="Elemental Codex GUI Showcase" />
-  <br/><sub><i>Browsing the in-game illuminated Codex with reaction formulas and staff details.</i></sub>
-</div>
-
----
-
-## Omni Element
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/omni_element.png" width="48" height="48" alt="Omni Element" />
-</div>
-
-* **Primary Function:** The ultimate catalyst used in Smithing Table transformations to synthesize the [Omni Staff](Staves-List#the-apex-weapon-omni-staff) or repair any elemental weapon.
-* **Crafting Recipe:** Combine all **7 Elemental Essences** (Pyro, Hydro, Cryo, Electro, Dendro, Anemo, Geo) in any Crafting Table (shapeless recipe).
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/crafting/craft_omni_element.png" width="400" alt="Omni Element Crafting Recipe" />
-</div>
+### 2. Elemental Rods & 1.20.1 Backport Recipes
+- **`cryo_rod` (Cryo), `electro_rod` (Electro), `hydro_rod` (Hydro), `geo_rod` (Geo), `breeze_rod` (Anemo), `blaze_rod` (Pyro):**
+  - Any rod can be transmuted into another elemental rod (shapeless recipe: **Any Rod + Target Elemental Essence ➔ Target Rod**).
+  - **Wind Charge Crafting:** `1 Anemo/Omni Element ➔ 4 Wind Charges` (allowing full Wind Staff & Daybreak Chronicles crafting even on Forge 1.20.1 or peaceful worlds!).
 
 ---
 
-## Crystallize Shield Shards
+## 🏆 Complete List of 39 Custom Advancements
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/pyro_crystallize_shard.png" width="24" height="24" />
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/hydro_crystallize_shard.png" width="24" height="24" />
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/electro_crystallize_shard.png" width="24" height="24" />
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/cryo_crystallize_shard.png" width="24" height="24" />
-  <br/><br/>
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/crystallize.gif" width="460" alt="Geo Crystallize Reaction in Action" />
-</div>
-
-* **Shard Generation & Lifetime:** Produced whenever a **[Geo](Elements-and-Reactions#the-7-elements--omni)** attack strikes an entity afflicted with **[Pyro](Elements-and-Reactions#the-7-elements--omni)**, **[Hydro](Elements-and-Reactions#the-7-elements--omni)**, **[Electro](Elements-and-Reactions#the-7-elements--omni)**, or **[Cryo](Elements-and-Reactions#the-7-elements--omni)** (including **Shatter-Crystallize** when a Geo hit triggers [**Shatter**](Elements-and-Reactions#shatter) on a [**Frozen**](Elements-and-Reactions#frozen) target that preserves an underlying Hydro or Cryo aura). Shards pop upward and linger for **17.5 seconds (`350 ticks`)**, governed by a **1.0s (`20 ticks`)** reaction ICD and a **3.0s (`60 ticks`)** per-mob shard spawn cooldown.
-* **Golden Heart Absorption Shield (`15s`):** Walking within **1.5m** of a dropped shard equips an orbiting elemental crystal shield for **15 seconds (`300 ticks`)** and grants **`2.0 HP` (`1.0 ♥` Golden Absorption Heart)** base shield capacity:
-  * **Elemental Mastery Scaling:** Each level of [**Elemental Mastery I–III**](Staves-List#staff-enchantments-elemental-mastery) adds **`+1.0 HP` (`+0.5 ♥`)** to the shield (`2.0 / 3.0 / 4.0 / 5.0 HP` from EM 0 to EM III).
-  * **Geo Resonance Bonus:** Active [**Geo: Enduring Rock**](Elements-and-Reactions#elemental-resonance-system-all-8-resonances) resonance multiplies [Crystallize](Elements-and-Reactions#crystallize) Shield HP by **`+15%` (`1.15x`)**, while granting **+15% Elemental & Physical Damage** and **-20% Geo RES Shred** (`15s`) while shielded.
-  * **Shield Break Rule:** If your Golden Absorption Hearts are depleted (`<= 0 HP`), the elemental shield shatters immediately.
-* **250% Matching Elemental Absorption Efficiency (`-60%` Damage Taken):** Faithful to *Genshin Impact*, all 4 [**Crystallize**](Elements-and-Reactions#crystallize) shields absorb all incoming damage via Golden Absorption Hearts, and grant **250% absorption efficiency (`0.4x` incoming damage multiplier — reducing damage taken by 60%)** against attacks, reactions, innate/mutated mobs, and environmental hazards matching the shield's element:
-  * 🔥 **Pyro Shard:** Reduces incoming **[Pyro](Elements-and-Reactions#the-7-elements--omni)** spell/mob attacks, [**Overloaded**](Elements-and-Reactions#overloaded), [**Burning**](Elements-and-Reactions#burning), and [**Burgeon**](Elements-and-Reactions#burgeon) reaction damage, fire/lava (`IS_FIRE`), and firework blasts (`FIREWORKS`) by **60%**. *(Walking within `1.6m` of a [**Dendro Core**](Elements-and-Reactions#dendro-reaction-system-bloom--catalyze) while protected by a Pyro Shield also triggers [**Burgeon**](Elements-and-Reactions#burgeon)!)*
-  * 💧 **Hydro Shard:** Reduces incoming **[Hydro](Elements-and-Reactions#the-7-elements--omni)** spell/mob attacks, drowning damage (`IS_DROWNING`), and melee/thrown **[Vanilla Trident](Elements-and-Reactions#2-vanilla-trident-wind-burst-mace--thorns-armor)** strikes by **60%**.
-  * ⚡ **Electro Shard:** Reduces incoming **[Electro](Elements-and-Reactions#the-7-elements--omni)** spell/mob attacks, [**Electro-Charged**](Elements-and-Reactions#electro-charged) shocks, lightning strikes (`IS_LIGHTNING`), and Dragon's Breath (`DRAGON_BREATH`) by **60%**. *(Walking within `1.6m` of a [**Dendro Core**](Elements-and-Reactions#dendro-reaction-system-bloom--catalyze) while protected by an Electro Shield also triggers [**Hyperbloom**](Elements-and-Reactions#hyperbloom)!)*
-  * ❄️ **Cryo Shard:** Reduces incoming **[Cryo](Elements-and-Reactions#the-7-elements--omni)** spell/mob attacks, [**Superconduct**](Elements-and-Reactions#superconduct) AoE blasts, and freezing hazard damage (`IS_FREEZING` such as Powder Snow) by **60%**.
+| Advancement Title | ID | Category / Frame | Exact Unlock Condition |
+| :--- | :--- | :--- | :--- |
+| **Velorise's Staves** | `root` | Task | Obtain the **Elemental Codex** (automatically granted on join or crafted). |
+| **Apprentice Arcanist** | `first_staff` | Task | Obtain any of the **22 Combat Staves**. |
+| **Elemental Alchemist** | `first_reaction` | Task | Trigger your first **Elemental Reaction** on any entity. |
+| **Crystallized Defense** | `crystallize` | Task | Pick up an **Elemental Crystallize Shard** to gain a shield. |
+| **Stone Architect** | `geo_construct` | Goal | Summon a **Geo Fang Pillar** or **Stone Stele**. |
+| **Geo Architect** | `geo_architect` | Challenge *(Hidden)* | Have **3 active Geo Constructs** resonating simultaneously. |
+| **Bountiful Harvest** | `dendro_core` | Goal | Trigger **Hyperbloom** or **Burgeon** on a **Dendro Core**. |
+| **Scholar of Elements** | `elemental_mastery` | Goal | Enchant or hold a staff with **Elemental Mastery**. |
+| **Netherite Ascendant** | `netherite_upgrade` | Goal | Upgrade any staff or relic to **Netherite Tier**. |
+| **Master of All Elements** | `omni_staff` | Challenge | Obtain the **Omni Staff** or **Netherite Omni Staff**. |
+| **Spatial Traveler** | `spatial_traveler` | Task | Teleport using the **Void Translocator** or **Magic Mirror**. |
+| **High-Voltage Architect** | `tesla_coil` | Goal | Overcharge a **Tesla Coil** (Lightning Rod on Redstone Block). |
+| **Transcendent Companion** | `tame_omni_pet` | Challenge | Tame an **Omni-Innate (`Omni ∞`)** creature using an **Omni Element**. |
+| **Where Is He From?** | `where_is_he_from` | Goal *(Hidden)* | Encounter or strike an **Omni-Innate (`Omni ∞`)** creature. |
+| **Web Developer** | `web_developer` | Goal *(Hidden)* | Trap and poison a **Spider** inside your own **Webcaster** cobweb. |
+| **Take My Ball!** | `take_my_ball` | Goal *(Hidden)* | Deflect or hit a Ghast/projectiles using Anemo wind blasts. |
+| **Rat From the Sky** | `rat_from_the_sky` | Challenge | Land a **Mavuika Flamestrider Plunging Attack** or **Sunfell Slice `[R]`** from high altitude. |
+| **Let the People Rejoice!** | `let_the_people_rejoice` | Challenge | Reach maximum **Fanfare** during **Furina's Elemental Burst `[R]`**. |
+| **Beheaded** | `beheaded` | Challenge *(Hidden)* | Shatter *Splendor of Tranquil Waters* by depleting its durability to 0. |
+| **This Is Order!** | `this_is_order` | Challenge | Petrify multiple enemies with **Zhongli's *Planet Befall* `[R]`**. |
+| **Eroded Stone** | `eroded_stone` | Challenge *(Hidden)* | Have a **Stone Stele** destroyed by an enemy boss/mob attack. |
+| **Broken Contract** | `broken_contract` | Challenge *(Hidden)* | Shatter *Vortex Vanquisher* by depleting its durability to 0. |
+| **Must Be the Storm** | `must_be_the_storm` | Challenge | Trigger **Elemental Absorption** inside **Venti's *Stormeye Vortex* `[R]`**. |
+| **The Wind Has Stilled** | `the_wind_has_stilled` | Challenge *(Hidden)* | Shatter *The Daybreak Chronicles* by depleting its durability to 0. |
+| **Inazuma Shines Eternal!** | `inazuma_shines_eternal` | Challenge | Unleash **Raiden Shogun's *Musou no Hitotachi* `[R]`**. |
+| **Nothing Lasts Forever** | `nothing_lasts_forever` | Challenge *(Hidden)* | Shatter *Engulfing Lightning* by depleting its durability to 0. |
+| **Illusory Heart** | `illusory_heart` | Challenge | Expand **Nahida's *Shrine of Maya* `[R]`** dome. |
+| **A Dream Awoken** | `a_dream_awoken` | Challenge *(Hidden)* | Shatter *A Thousand Floating Dreams* by depleting its durability to 0. |
+| **No Love Left for Her People** | `no_love_left` | Challenge | Unleash **The Tsaritsa's Elemental Burst `[R]`**. |
+| **Shattered Regalia** | `shattered_regalia` | Challenge *(Hidden)* | Shatter *Absolution of the Rime-Throne* by depleting its durability to 0. |
+| **Starry Night** | `starry_night` | Challenge *(Hidden)* | Fire a full 4-star salvo from **Layla's *Nights of Formal Focus***. |
+| **The Wind is strong today!** | `the_wind_is_strong_today` | Challenge | Launch a mob `> 100` blocks skyward with **The Daybreak Chronicles**. |
+| **Thermal Explosion** | `hidden_pyro` | Challenge *(Hidden)* | Trigger an **Overloaded** or **Vaporize** reaction. |
+| **Absolute Zero** | `hidden_cryo` | Challenge *(Hidden)* | **Freeze** or **Shatter** targets with Cryo energy. |
+| **Gale Dispersion** | `hidden_anemo` | Challenge *(Hidden)* | Swirl elemental energies with **Anemo**. |
+| **High Voltage** | `hidden_electro` | Challenge *(Hidden)* | Trigger an **Electro-Charged** or **Superconduct** reaction. |
+| **Wild Overgrowth** | `hidden_dendro` | Challenge *(Hidden)* | Trigger a **Bloom**, **Burning**, or **Quicken** reaction. |
+| **Solidification** | `hidden_geo` | Challenge *(Hidden)* | Trigger a **Crystallize** reaction to generate an elemental shield shard. |
+| **Prismatic Harmony** | `hidden_omni` | Challenge *(Hidden)* | Master and unleash all **seven elements**. |

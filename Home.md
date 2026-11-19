@@ -1,110 +1,64 @@
-# Velorise's Staves & Elements Documentation
+# Velorise's Staves & Elements — Official Wiki
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/omni_staff.png" width="64" height="64" alt="Omni Staff" />
-  <p><i>A dynamic, environment-interactive elemental combat and magic framework for Minecraft.</i></p>
+Welcome to the complete technical and gameplay reference manual for **Velorise's Staves & Elements** (supporting **NeoForge 1.21.1**, **Fabric 1.21.1**, and **Forge 1.20.1**).
 
-  <p>
-    <a href="https://modrinth.com/mod/velorises-staves-elements"><img src="https://img.shields.io/badge/Modrinth-Release-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth" /></a>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/velorises-staves-elements"><img src="https://img.shields.io/badge/CurseForge-Release-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge" /></a>
-    <img src="https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-blue?style=flat-square" alt="Versions" />
-  </p>
-</div>
-
----
-
-## Overview
-
-**Velorise's Staves & Elements** transforms combat in Minecraft from basic sword spamming into an intricate, responsive elemental magic system inspired by *Genshin Impact* and modern Action-RPGs.
-
-Instead of generic magic projectiles that simply apply flat damage or vanilla potion effects, Velorise's Staves implements a full [**Elemental Gauge Theory (EGT)**](Elements-and-Reactions#elemental-gauge-theory-egt-math--decay-formulas) engine:
-
-* **7 Arcane Elements + Omni Essence:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/pyro.png" width="16" height="16" /> Pyro, <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/hydro.png" width="16" height="16" /> Hydro, <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/cryo.png" width="16" height="16" /> Cryo, <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/electro.png" width="16" height="16" /> Electro, <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/dendro.png" width="16" height="16" /> Dendro, <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/anemo.png" width="16" height="16" /> Anemo, <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/geo.png" width="16" height="16" /> Geo, and <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/element/omni.png" width="16" height="16" /> Omni.
-* **16 Elemental Reactions:** Multiplicative amplification (Forward/[Reverse Vaporize](Elements-and-Reactions#reverse-vaporize), Forward/[Reverse Melt](Elements-and-Reactions#reverse-melt)), crowd control ([Frozen](Elements-and-Reactions#frozen), [Shatter](Elements-and-Reactions#shatter)), cascading area shocks ([Electro-Charged](Elements-and-Reactions#electro-charged), [Overloaded](Elements-and-Reactions#overloaded), [Overvape](Elements-and-Reactions#overvape), [Superconduct](Elements-and-Reactions#superconduct)), organic seed chains ([Bloom](Elements-and-Reactions#bloom), [Hyperbloom](Elements-and-Reactions#hyperbloom), [Burgeon](Elements-and-Reactions#burgeon), [Quicken](Elements-and-Reactions#quicken), [Aggravate](Elements-and-Reactions#aggravate), [Spread](Elements-and-Reactions#spread), [Burning](Elements-and-Reactions#burning)), and trigger effects ([Swirl](Elements-and-Reactions#swirl), [Crystallize](Elements-and-Reactions#crystallize)).
-* **13 Distinct [Arcane Staves](Staves-List#arcane-staves--netherite-upgrades) (+ Netherite Upgrades):** Each with dedicated projectile types, sequential burst combos, charging phases, or continuous channeled beams—with full 13-staff parity across **NeoForge 1.21.1**, **Fabric 1.21.1**, and **Forge 1.20.1** (including backported [Wind Staff](Staves-List#wind-staff), Breeze Rod, and throwable Wind Charge on 1.20.1).
-* **8-Type [Elemental Resonance](Elements-and-Reactions#elemental-resonance-system-all-8-resonances) & 4-Staff Cap:** Unlock passive elemental team buffs when carrying matching staves, balanced by the [**Arcane Overload**](Elements-and-Reactions#arcane-overload-4-staff-inventory-cap) inventory cap.
-* **Anvil Weapon Imbuing & Staff Repair:** Infuse standard swords (Wood through Netherite, plus modded `SwordItem`s) with elemental essences on an anvil for **3 XP levels** to trigger `1.0U` aura applications on full-strength melee strikes (`>= 90%` charge), or repair staves directly with matching Elemental Essences.
-* **Physical World & Gear Interactions:** Electrify water pools, build automated Redstone [Tesla Coils](Environmental-Interactions#5-tesla-coils--storm-overcharge), mine Amethyst Clusters via [Overloaded](Elements-and-Reactions#overloaded) blasts, freeze water into frosted ice bridges, summon [Geo Fang Pillars](Environmental-Interactions#3-geo-constructs--fang-pillars), reflect elements with `Thorns` armor, and trigger [Swirl](Elements-and-Reactions#swirl) with `Wind Burst` Maces.
+The mod brings a faithful, zero-mana adaptation of Genshin Impact's **Elemental Gauge Theory (EGT)** and character combat kits into Minecraft:
+- **22 Elemental Combat Staves** (both **Basic** and **Netherite** tiers):
+  - **7 Archon Signature Weapons:** Mavuika (*A Thousand Blazing Suns*), Furina (*Splendor of Tranquil Waters*), Zhongli (*Vortex Vanquisher*), Venti (*The Daybreak Chronicles*), Raiden Shogun (*Engulfing Lightning*), Nahida (*A Thousand Floating Dreams*), and the Tsaritsa (*Absolution of the Rime-Throne* Bow ⇄ Spear).
+  - **3 Genshin Character Signature Weapons (Omni-Eligible):** Neuvillette (*Guardian Lens*), Xilonen (*Peak Patrol Song*), and Layla (*Nights of Formal Focus*).
+  - **11 Standard Elemental Staves** + **1 Master Omni Staff** (with `[Tab]` Radial Element Wheel and Auto-Best Reaction AI).
+- **19 Elemental Reactions** (including **Forward/Reverse Vaporize & Melt**, **Frozen & Shatter**, **Quicken/Aggravate/Spread**, **Bloom/Hyperbloom/Burgeon**, **Overvape**, and Tsaritsa's 3 **Stellar Cryo Reactions**).
+- **Dynamic World & Environmental Physics:** Electrified water pools, Tesla Coils (Lightning Rod on Redstone Block), Sculk Sensor & Observer zaps, Amethyst Cluster Overloaded mining, Slime/Honey/Mushroom Dendro contact, Dripstone Geo impacts, and AI hazard avoidance.
+- **Innate Creature Elements & Mutations:** Natural mob elemental affinities, a configurable `7%` innate mutation system (`6%` Elemental + `1%` **Omni-Innate `Omni ∞`**), and **Omni Pet Taming**.
+- **Relics, Gliders, Enchantments & 39 Custom Advancements:** *Void Translocator*, *Magic Mirror*, *Wings of First Flight (Wind Glider)*, *Elemental Codex* (9 languages), *Elemental Mastery I–III*, *Elemental Protection I–IV*, and *Anvil Sword Imbuing*.
 
 ---
 
-## Quick Start Guide
+## 📚 Wiki Navigation Directory
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/vaporize.gif" width="480" alt="Vaporize Demo" />
-  <br/><sub><i>Applying Hydro to wet an enemy, followed by a Pyro strike to trigger a Vaporize multiplier.</i></sub>
-</div>
+1. **[Staves List & Character Kits](Staves-List.md)**
+   - Complete controls table, all **10 Genshin Character Signature Kits** (Normal/Charged/Skill/Burst/Passives/Combos), **8 3D AFK Idle Animations**, **12 Standard & Omni Staves**, and **Elemental Resonance** buffs.
+2. **[Elements, Reactions & Enchantments](Elements-and-Reactions.md)**
+   - Mathematical breakdown of **Elemental Gauge Theory (1U/2U/4U)**, Aura Decay, Internal Cooldown (ICD), all **19 Elemental Reactions** (including *Stellar Melt*, *Stellar Frozen*, and *Stellar Conduct*), and **Elemental Mastery I–III / Elemental Protection I–IV** scaling.
+3. **[Environmental Interactions & Mob Mutations](Environmental-Interactions.md)**
+   - How water, rain, fire, lava, powder snow, **Tesla Coils**, **Sculk Sensors**, **Observers**, **Redstone**, **Amethyst Clusters**, **Slime/Honey/Mushrooms**, and **Dripstone** interact with elements, plus the full **Innate Mob Table**, **Omni-Innate Mutations**, **Omni Pet Taming**, and **Mob Hazard Avoidance AI**.
+4. **[Relics, Gliders, Rods & Advancements](Relics-and-Utilities.md)**
+   - *Void Translocator*, *Magic Mirror*, *Wings of First Flight (Wind Glider & Plunge Attack)*, *Elemental Codex*, *8 Elemental Essences*, *4 Elemental Rods*, and the complete list of **39 Custom Advancements** (including hidden challenges).
+5. **[Anvil Imbuing & Omni Staff Rules](Anvil-Imbuing.md)**
+   - How to imbue any sword with an element, craft/upgrade the **Omni Staff**, swap absorbed non-Archon staves/Trident/Void Translocator, and understand the **7 Archons Restriction (`!isArchon()`)**.
+6. **[Configuration Guide (TOML & In-Game GUI)](Configuration-Guide.md)**
+   - Full reference for all server/client TOML settings (`mechanics`, `elemental_gauge`, `scaling`, `gameplay`, `audio`, `innate_mutation`, `cooldowns`, `damage`, `durability`), Co-Op dynamic mob scaling, and live server-to-client Codex sync.
+7. **[FAQ, Keybinds, Resource Packs & Compatibility](FAQ-and-Compatibility.md)**
+   - Frequently asked questions, full keybind list, **Resource Pack Guide (Custom Wind Glider Textures & Character Voice Packs)**, and compatibility details for **JEI/REI/EMI**, **Jade/Waila**, **Iris/Oculus Shaders**, **Sodium/Embeddium**, and **First-Person Model** mods.
 
-### Step 1: Collecting Elemental Essences
-Defeat hostile mobs that naturally channel elemental properties (**5% fixed drop chance** on player kill, no Looting scaling), hostile mobs with innate mutations (**7% spawn chance** = 6% Elemental + 1% Omni; **15% fixed drop chance**), or rare Omni-mutated mobs (**25% fixed drop chance**). *(Note: Split medium/tiny Slimes and Magma Cubes are excluded from dropping essences).*
-
-* **Pyro Element:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/pyro_element.png" width="16" height="16" /> Dropped by Blazes, Magma Cubes (large), Ghasts, Wither Skeletons, Zombified Piglins & Zoglins.
-* **Hydro Element:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/hydro_element.png" width="16" height="16" /> Dropped by Drowned, Guardians & Elder Guardians.
-* **Cryo Element:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/cryo_element.png" width="16" height="16" /> Dropped by Strays (and Cryo-mutated hostiles; Snow Golems & Polar Bears also carry innate Cryo).
-* **Electro Element:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/electro_element.png" width="16" height="16" /> Dropped by Shulkers, Endermen, Endermites, Charged Creepers & Ender Dragons.
-* **Anemo Element:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/anemo_element.png" width="16" height="16" /> Dropped by Breezes, Phantoms & Vexes. Can also be crafted into **4x Wind Charges** (shapeless) or combined with **1x Blaze Rod** into **1x Breeze Rod**!
-* **Dendro Element:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/dendro_element.png" width="16" height="16" /> Dropped by Bogged, Cave Spiders & large Slimes (Bees & Mooshrooms also carry innate Dendro).
-* **Geo Element:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/geo_element.png" width="16" height="16" /> Dropped by Geo-mutated hostile mobs (Armadillos & Iron Golems also carry innate Geo).
-* **Omni Element:** <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/omni_element.png" width="16" height="16" /> Dropped by rare Omni-mutated mobs (**25% drop rate**) or crafted shapelessly from all **7 Elemental Essences**.
-
-### Step 2: Crafting Your First Staff
-Combine crafting ingredients in a Crafting Table:
-* **Frostbolt Wand (Cryo):** 1 Blue Ice + 2 Blaze Rods placed diagonally.
-* **Inferno Rod (Pyro):** 1 Fire Charge + 2 Blaze Rods placed diagonally.
-* **Arc Caster (Electro):** 1 Electro Element + 2 Amethyst Shards placed diagonally.
-
-### Step 3: Using the Elemental Codex
-The <img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/shared-resources/assets/velorise_staves/textures/item/elemental_codex.png" width="16" height="16" /> [**Elemental Codex**](Relics-and-Utilities#elemental-codex) is **automatically granted on first world join**, or can be crafted shapelessly with **1 Book + 1 Amethyst Shard**. Right-clicking opens a 9-tab interactive GUI (localized in **9 languages**: `en_us`, `vi_vn`, `zh_cn`, `ja_jp`, `ko_kr`, `de_de`, `es_es`, `fr_fr`, `ru_ru`) with clickable reaction links and live server config synchronization.
 
 ---
 
-## Controls & Keybindings
+## Reworked & Upgraded Non-Archon Staves (Progression & Combat Update)
 
-| Action | Default Input | Description |
-| :--- | :--- | :--- |
-| **Cast Primary Spell** | `Right-Click` | Discharges the elemental projectile, sequential burst shot, or channeled beam. |
-| **Charge / Channel Spell** | `Hold Right-Click` | Charged staves: [**Resonant Echo**](Staves-List#resonant-echo) (1.5s), [**Ghastfire Staff**](Staves-List#ghastfire-staff) (2.0s). Channeled beams: [**Guardian Lens**](Staves-List#guardian-lens) (2.5s), [**Arc Caster**](Staves-List#arc-caster) (3.0s). |
-| **Open [Omni Element](Relics-and-Utilities#omni-element) Wheel** | `Hold [Tab]` *(Rebindable)* | Opens the 8-sector radial Element Wheel while holding the [**Omni Staff**](Staves-List#the-apex-weapon-omni-staff) (move mouse or click a sector, then release `[Tab]` to lock an element or select Auto Mode). |
-| **Break Out of Frozen** | `Mash [Spacebar]` | Rapidly tapping Jump while encased in [Frozen](Elements-and-Reactions#frozen) ice shaves **0.3s (6 ticks)** off your remaining freeze duration per press (0.15s cooldown). |
-| **Recall to Bed / Spawn** | `Hold Right-Click` ([Magic Mirror](Relics-and-Utilities#magic-mirror)) | Channels for **2.5s** (default config; 15.0s cooldown) to recall back to your bed or world spawn point. |
-
----
-
-## Advancements (11 Challenges & Goals) & Custom Death Messages
-
-Track your arcane progression through **11 custom Advancements** and experience tailored elemental combat logs:
-
-| Advancement Title | ID | Unlock Condition |
-| :--- | :--- | :--- |
-| **Velorise's Staves** | `velorise_staves:root` | Obtain the [**Elemental Codex**](Relics-and-Utilities#elemental-codex) (auto-granted on join or crafted). |
-| **Apprentice Arcanist** | `velorise_staves:first_staff` | Craft or obtain your first elemental combat staff. |
-| **Forged in Netherite** | `velorise_staves:netherite_upgrade` | Upgrade any staff or utility artifact to Netherite tier at a Smithing Table. |
-| **Elemental Scholar** | `velorise_staves:elemental_mastery` | Hold any staff enchanted with [**Elemental Mastery I–III**](Staves-List#staff-enchantments-elemental-mastery). |
-| **Master of All Elements** | `velorise_staves:omni_staff` | Obtain the legendary [**Omni Staff**](Staves-List#the-apex-weapon-omni-staff) or [**Netherite Omni Staff**](Staves-List#the-apex-weapon-omni-staff). |
-| **Elemental Alchemy** | `velorise_staves:first_reaction` | Trigger your first Elemental Reaction in combat. |
-| **Catalytic Bloom** | `velorise_staves:dendro_core` | Detonate a [Dendro Core](Elements-and-Reactions#dendro-reaction-system-bloom--catalyze) with Electro ([**Hyperbloom**](Elements-and-Reactions#hyperbloom)) or Pyro ([**Burgeon**](Elements-and-Reactions#burgeon)). |
-| **Crystalline Aegis** | `velorise_staves:crystallize` | Pick up a [**Crystallize Elemental Shard**](Relics-and-Utilities#crystallize-shield-shards) to gain a 15s elemental Absorption shield. |
-| **Tectonic Resonance** | `velorise_staves:geo_construct` | Summon a [**Geo Fang Pillar**](Environmental-Interactions#3-geo-constructs--fang-pillars) using the [Evoker Fang Staff](Staves-List#evoker-fang-staff). |
-| **High-Voltage Architect** | `velorise_staves:tesla_coil` | Activate or overcharge a Redstone [**Tesla Coil**](Environmental-Interactions#5-tesla-coils--storm-overcharge) (Lightning Rod atop a Redstone Block). |
-| **Spatial Riftwalker** | `velorise_staves:spatial_traveler` | Blink using the [**Void Translocator**](Relics-and-Utilities#void-translocator) or recall home with the [**Magic Mirror**](Relics-and-Utilities#magic-mirror). |
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><b>Advancements Tree</b><br/><img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/advenment.png" width="400" /><br/><sub><i>Dedicated advancement tab guiding players through essence harvesting, staff forging, and mastering reactions.</i></sub></td>
-      <td align="center"><b>Custom Reaction Death Messages</b><br/><img src="https://raw.githubusercontent.com/velorise2206/velorise-staves/main/docs/showcase/death_message_overloaded.jpg" width="360" /><br/><sub><i>Unique death messages for all elemental reactions and innate/mutated mob kills (e.g. "blown apart by Overloaded", "shattered to pieces by Shatter").</i></sub></td>
-    </tr>
-  </table>
-</div>
-
----
-
-## Wiki Directory
-
-* **[Elements & Reactions](Elements-and-Reactions)**: Complete breakdown of all 16 reactions, EGT gauge math (0.8x Aura Tax, decay inheritance, simultaneous priority), 8 [Elemental Resonances](Elements-and-Reactions#elemental-resonance-system-all-8-resonances), Innate/Mutated mobs, and Potion/Trident/Mace/Thorns synergies.
-* **[Staves & Weapons](Staves-List)**: In-depth stats, burst/channeling mechanics, repair materials, and crafting recipes for all 13 staves and their Netherite upgrades.
-* **[Anvil Weapon Imbuing](Anvil-Imbuing)**: Guide to infusing swords with elemental properties at an anvil, full-charge strike rules, and Fire Aspect interactions.
-* **[Environmental Interactions](Environmental-Interactions)**: Details on electrified water, frost walking, [Geo Fang Pillars](Environmental-Interactions#3-geo-constructs--fang-pillars), Sculk & Calibrated Sculk sensors, Redstone/Observer hazards, Amethyst [Overloaded](Elements-and-Reactions#overloaded) mining, and Mob Hazard Avoidance AI.
-* **[Relics & Utilities](Relics-and-Utilities)**: Documentation for the [Magic Mirror](Relics-and-Utilities#magic-mirror), [Void Translocator](Relics-and-Utilities#void-translocator), [Elemental Codex](Relics-and-Utilities#elemental-codex), 8 Elemental Essences, and [Crystallize Shields](Relics-and-Utilities#crystallize-shield-shards).
-* **[Configuration Guide](Configuration-Guide)**: Complete reference for `velorise_staves.toml`, in-game Config GUI, live server sync, and mob mutation whitelists/blacklists.
-* **[FAQ & Compatibility](FAQ-and-Compatibility)**: Multiplayer support, mod compatibility (JEI, Jade, Better Combat), and loader parity.
+- **Electro Rod (`velorise_staves:electro_rod`) & Cryo Rod (`velorise_staves:cryo_rod`)**: Custom Elemental Rods (alongside `hydro_rod`, `geo_rod`, vanilla `blaze_rod`, and `breeze_rod`) with bidirectional rod conversion recipes (`blaze`, `breeze`, `cryo`, `geo`, `hydro` ⇄ `electro_rod`), recolored directly on the classic vanilla Blaze Rod shape.
+- **Updated Archon Progression Recipes**:
+  - **Nahida (`thousand_floating_dreams`)**: Slot 5 requires `#velorise_staves:dendro_staves` (non-Archon Dendro staff).
+  - **Raiden Shogun (`engulfing_lightning`)**: Slots 2, 3, 4 = `electro_element` / `omni_element`; Slots 5, 7 = `#velorise_staves:electro_staves` (non-Archon Electro staves).
+  - **Zhongli (`vortex_vanquisher`)**: Slot 7 requires `#velorise_staves:geo_staves` (non-Archon Geo staff).
+  - **Venti (`the_daybreak_chronicles`)**: Slots 2, 4 require `#velorise_staves:anemo_staves` (non-Archon Anemo staves).
+  - **Tsaritsa (`tsaritsa_bow`)**: Slots 2, 4 require `#velorise_staves:cryo_staves` (non-Archon Cryo staves).
+  - **Omni Staff (`omni_staff`)**: Strictly restricted to 7 non-Archon staves (`!isArchon()`).
+- **Dragonfire Scepter (`DRAGONFIRE` — Non-Archon, Omni-Eligible)**:
+  - **Left-Click (Normal Attack, `4.0s` CD)**: Fires the Ender Dragon plasma orb (`3.5❤` Basic / `5.25❤` Netherite Electro AoE + `6s` Dragonfire Cloud).
+  - **Right-Click (`E` Skill, No CD / `0.25s` anti-spam)**: Toggles a `1.0-block` **Mini Ender Dragon Pet** (`30s` duration) that smoothly patrols around the player, teleports if `> 18m` away, **auto-switches targets** to whoever the player attacks, and **hovers still while firing** every `2.0s` (`1.0❤` Basic / `1.5❤` Netherite, `1.0U` Electro).
+  - **`[R]` Elemental Burst (`20.0s` CD, `-10%` with Anemo Resonance)**:
+    - *Variant 1 (Pet Active — Skyfall Dive)*: Grants `2.0s` I-frames; Mini Dragon shoots straight into the sky and vanishes; `2.0s` later, a **Giant Ender Dragon** crashes down `1 block` ahead of the player in a **`5×5 blocks`** AoE (`8.0❤` Basic / `12.0❤` Netherite, `4.0U` Electro + Dragonfire Cloud).
+    - *Variant 2 (No Pet — Sweeping Strafe)*: Grants `1.8s` I-frames; a **Giant Ender Dragon** swoops in a curved arc skimming a **`3m wide × 10m long`** corridor along the player's look direction (`6.0❤` Basic / `9.0❤` Netherite, `3.0U` Electro).
+  - **3D Idle Animation**: After standing still for `3.0s`, the Mini Ender Dragon flies freely around the player and periodically hovers directly in front of the player's face looking at its master.
+  - **Hidden Passive (*Dragon-Wing Glider*)**: Carrying `Dragonfire Scepter` (or `Omni Staff` with `Dragonfire Scepter` absorbed) transforms the Wind Glider into a **3D Ender Dragon (`5.0-block` horizontal wingspan)** gripping the player's shoulders and boosts gliding horizontal speed by **+50%**.
+- **Resonant Echo (`ECHO`)**:
+  - **Resonance Buff**: Retains the `8.0s` default cooldown, but each valid non-dummy enemy hit that loses HP reduces the cooldown by **`1.0s`** (up to **`5.0s`** max across 5 targets).
+- **Inferno Rod (`INFERNO`) & Frostbolt Wand (`FROST`)**:
+  - **3rd-Shot Finale**: The 3rd shot in each 3-shot burst flies **+35% faster**, deals **+50% damage**, applies **`2.0U`** (`3.0U` Netherite), and triggers a **`2.5m` AoE Pyro explosion** (*Inferno Rod*) or **`2.5m` Cryo Permafrost Nova + Slowness IV** (*Frostbolt Wand*).
+- **Wither Scepter (`WITHER`)**:
+  - **Wither Carapace (`<= 50% Max HP`)**: Holding `Wither Scepter` in main hand or offhand while at or below `50%` HP grants **100% immunity to all incoming projectiles**.
+  - **Withering Contagion**: Enemies marked by `Wither Scepter` that die within `8.0s` detonate in a **`3.0m` Wither + Dendro cloud** (`1.5❤`➔`2.25❤`, `1.5U` Dendro + Wither II `80t`).
+- **Shulker Seeker (`SHULKER`)**:
+  - **Left-Click Attack & 3rd-Shot Gravity Slam**: Fires a 3-shot homing Shulker bullet salvo; the 3rd shot launches the target upward (`+0.78Y`) and `0.5s` later **slams them violently into the ground (`-1.45Y`)** for **`2.5m` AoE Electro damage** (`2.5❤`➔`3.75❤`, `2.0U` Electro).
+  - **Right-Click Portable Shulker Chest & Shell Guard**: Opens an integrated **27-slot** portable storage chest (`54` scrollable slots when upgraded to **Netherite**, keeping a compact 3-row UI with scrollbar). While the storage chest is open, incoming damage is reduced by **-30%** (**-40%** on Netherite).
